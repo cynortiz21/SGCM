@@ -1,0 +1,123 @@
+﻿<Window x:Class="SGCM.Presentacion.Vistas.Medicos.MisCitasVista"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Mis Citas del Dia"
+        Height="620" Width="780"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Saludo personalizado -->
+        <Border Grid.Row="0"
+                Background="#EBF5FB"
+                CornerRadius="8" Padding="15"
+                Margin="0,0,0,15">
+            <StackPanel>
+                <TextBlock x:Name="TxtSaludo"
+                           FontSize="18" FontWeight="Bold"
+                           Foreground="#2C3E50"/>
+                <TextBlock x:Name="TxtEspecialidad"
+                           FontSize="12" Foreground="#7F8C8D"
+                           Margin="0,3,0,0"/>
+                <TextBlock x:Name="TxtResumen"
+                           FontSize="13" Foreground="#2980B9"
+                           FontWeight="SemiBold"
+                           Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Fecha de hoy -->
+        <TextBlock Grid.Row="1"
+                   x:Name="TxtFechaHoy"
+                   FontSize="13" FontWeight="SemiBold"
+                   Foreground="#7F8C8D"
+                   Margin="0,0,0,10"/>
+
+        <!-- Tabla de citas -->
+        <DataGrid Grid.Row="2"
+                  x:Name="GridCitas"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  GridLinesVisibility="Horizontal"
+                  RowBackground="White"
+                  Margin="0,0,0,10"
+                  LoadingRow="GridCitas_LoadingRow"
+                  SelectionChanged="GridCitas_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Hora"
+                    Binding="{Binding FechaHora, StringFormat=HH:mm}"
+                    Width="60"/>
+                <DataGridTextColumn Header="Paciente"
+                    Binding="{Binding Paciente.NombreCompleto}"
+                    Width="200"/>
+                <DataGridTextColumn Header="Cobertura"
+                    Binding="{Binding Paciente.ObraSocial.Nombre}"
+                    Width="150"/>
+                <DataGridTextColumn Header="Estado"
+                    Binding="{Binding Estado}"
+                    Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Panel de datos del paciente seleccionado -->
+        <Border Grid.Row="3"
+                x:Name="PanelPaciente"
+                Background="#FEF9E7"
+                BorderBrush="#F39C12"
+                BorderThickness="1"
+                CornerRadius="6" Padding="12"
+                Margin="0,0,0,12"
+                Visibility="Collapsed">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="DATOS DEL PACIENTE"
+                               FontSize="10" FontWeight="Bold"
+                               Foreground="#F39C12" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="TxtPacienteNombre"
+                               FontSize="13" FontWeight="Bold"/>
+                    <TextBlock x:Name="TxtPacienteDNI"
+                               FontSize="12" Foreground="#555"/>
+                    <TextBlock x:Name="TxtPacienteTelefono"
+                               FontSize="12" Foreground="#555"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="COBERTURA"
+                               FontSize="10" FontWeight="Bold"
+                               Foreground="#F39C12" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="TxtPacienteOS"
+                               FontSize="13" FontWeight="Bold"/>
+                    <TextBlock x:Name="TxtPacienteAfiliado"
+                               FontSize="12" Foreground="#555"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Botones -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal">
+            <Button x:Name="BtnCargarHistorial"
+                    Content="📋 Cargar Historial"
+                    Width="160" Height="38" Margin="0,0,10,0"
+                    Background="#27AE60" Foreground="White"
+                    FontWeight="SemiBold" BorderThickness="0"
+                    Cursor="Hand" IsEnabled="False"
+                    Click="BtnCargarHistorial_Click"/>
+            <Button Content="🔄 Actualizar"
+                    Width="120" Height="38"
+                    Background="#2980B9" Foreground="White"
+                    FontWeight="SemiBold" BorderThickness="0"
+                    Cursor="Hand" Click="BtnActualizar_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

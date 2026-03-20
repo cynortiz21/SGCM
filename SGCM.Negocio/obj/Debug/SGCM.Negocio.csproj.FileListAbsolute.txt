@@ -1,0 +1,9 @@
+C:\Users\cynor\source\repos\SGCM.Negocio\bin\Debug\SGCM.Negocio.dll
+C:\Users\cynor\source\repos\SGCM.Negocio\bin\Debug\SGCM.Negocio.pdb
+C:\Users\cynor\source\repos\SGCM.Negocio\bin\Debug\SGCM.Datos.dll
+C:\Users\cynor\source\repos\SGCM.Negocio\bin\Debug\SGCM.Datos.pdb
+C:\Users\cynor\source\repos\SGCM.Negocio\obj\Debug\SGCM.Negocio.csproj.AssemblyReference.cache
+C:\Users\cynor\source\repos\SGCM.Negocio\obj\Debug\SGCM.Negocio.csproj.CoreCompileInputs.cache
+C:\Users\cynor\source\repos\SGCM.Negocio\obj\Debug\SGCM.Neg.F582F83D.Up2Date
+C:\Users\cynor\source\repos\SGCM.Negocio\obj\Debug\SGCM.Negocio.dll
+C:\Users\cynor\source\repos\SGCM.Negocio\obj\Debug\SGCM.Negocio.pdb

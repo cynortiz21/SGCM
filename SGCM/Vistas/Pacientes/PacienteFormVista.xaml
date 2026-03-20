@@ -1,0 +1,80 @@
+﻿<Window x:Class="SGCM.Presentacion.Vistas.Pacientes.PacienteFormVista"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Datos del Paciente"
+        Height="720" Width="540"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" x:Name="TxtTitulo"
+                   Text="Nuevo Paciente"
+                   FontSize="16" FontWeight="Bold"
+                   Foreground="#2C3E50" Margin="0,0,0,20"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Nombre *" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                <TextBox x:Name="TxtNombre" MaxLength="100" Height="32" Padding="5" Margin="0,0,0,12"/>
+
+                <TextBlock Text="Apellido *" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                <TextBox x:Name="TxtApellido" MaxLength="100" Height="32" Padding="5" Margin="0,0,0,12"/>
+
+                <TextBlock Text="DNI *" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                <TextBox x:Name="TxtDNI" MaxLength="8" Height="32" Padding="5" Margin="0,0,0,12"/>
+
+                <TextBlock Text="Fecha de Nacimiento *" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                <DatePicker x:Name="DtpFechaNac"  Height="32" Margin="0,0,0,12"/>
+
+                <TextBlock Text="Telefono" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                <TextBox x:Name="TxtTelefono" MaxLength="20" Height="32" Padding="5" Margin="0,0,0,12"/>
+
+                <!-- EMAIL — campo que faltaba -->
+                <TextBlock Text="Email" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                <TextBox x:Name="TxtEmail" MaxLength="100" Height="32" Padding="5" Margin="0,0,0,12"/>
+
+                <TextBlock Text="Direccion" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                <TextBox x:Name="TxtDireccion" MaxLength="255" Height="32" Padding="5" Margin="0,0,0,12"/>
+
+                <!-- SEPARADOR visual -->
+                <Rectangle Height="1" Fill="#BDC3C7" Margin="0,5,0,10"/>
+                <TextBlock Text="Cobertura Medica"
+                           FontWeight="Bold" FontSize="13"
+                           Foreground="#2980B9" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Obra Social" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                <ComboBox x:Name="CmbObraSocial"
+                          Height="32" Margin="0,0,0,12"
+                          DisplayMemberPath="Nombre"
+                          SelectedValuePath="IdObraSocial"
+                          SelectionChanged="CmbObraSocial_SelectionChanged"/>
+
+                <!-- Solo visible si tiene obra social -->
+                <StackPanel x:Name="PanelAfiliado">
+                    <TextBlock Text="Nro de Afiliado" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                    <TextBox x:Name="TxtNumAfiliado" MaxLength="50" Height="32" Padding="5"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Cancelar"
+                    Width="90" Height="35" Margin="0,0,10,0"
+                    Background="#95A5A6" Foreground="White"
+                    FontWeight="SemiBold" BorderThickness="0"
+                    Cursor="Hand" Click="BtnCancelar_Click"/>
+            <Button Content="Guardar"
+                    Width="90" Height="35"
+                    Background="#2980B9" Foreground="White"
+                    FontWeight="SemiBold" BorderThickness="0"
+                    Cursor="Hand" Click="BtnGuardar_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

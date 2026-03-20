@@ -1,0 +1,9 @@
+C:\Users\cynor\source\repos\SGCM.Datos\bin\Release\SGCM.Datos.dll
+C:\Users\cynor\source\repos\SGCM.Datos\bin\Release\SGCM.Datos.pdb
+C:\Users\cynor\source\repos\SGCM.Datos\bin\Release\System.Data.SqlClient.dll
+C:\Users\cynor\source\repos\SGCM.Datos\bin\Release\System.Data.SqlClient.xml
+C:\Users\cynor\source\repos\SGCM.Datos\obj\Release\SGCM.Datos.csproj.AssemblyReference.cache
+C:\Users\cynor\source\repos\SGCM.Datos\obj\Release\SGCM.Datos.csproj.CoreCompileInputs.cache
+C:\Users\cynor\source\repos\SGCM.Datos\obj\Release\SGCM.Datos.csproj.Up2Date
+C:\Users\cynor\source\repos\SGCM.Datos\obj\Release\SGCM.Datos.dll
+C:\Users\cynor\source\repos\SGCM.Datos\obj\Release\SGCM.Datos.pdb

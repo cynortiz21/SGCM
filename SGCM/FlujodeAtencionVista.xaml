@@ -1,0 +1,180 @@
+﻿<Window x:Class="SGCM.Presentacion.FlujodeAtencionVista"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Flujo de Atencion"
+        Height="560" Width="520"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResizeWithGrip">
+
+    <Grid Margin="25" Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Titulo -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Flujo de Atencion"
+                       FontSize="18" FontWeight="Bold"
+                       Foreground="#2C3E50"/>
+            <TextBlock Text="Seleccione el paciente y siga los pasos"
+                       FontSize="12" Foreground="#7F8C8D"
+                       Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <!-- Selector de paciente -->
+        <Border Grid.Row="1"
+                Background="#EBF5FB"
+                CornerRadius="6" Padding="12"
+                Margin="0,0,0,20">
+            <StackPanel>
+                <TextBlock Text="Paciente"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,5"/>
+
+                <!-- Busqueda por apellido o DNI -->
+                <Grid Margin="0,0,0,6">
+                    <TextBox x:Name="TxtBuscarPaciente"
+                             Height="32"
+                             Padding="6,4"
+                             FontSize="13"
+                             VerticalContentAlignment="Center"
+                             TextChanged="TxtBuscarPaciente_TextChanged"/>
+                    <TextBlock Text="Buscar por apellido o DNI..."
+                               IsHitTestVisible="False"
+                               Foreground="#AAAAAA"
+                               FontSize="12"
+                               Margin="8,0,0,0"
+                               VerticalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=TxtBuscarPaciente}" Value="">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+
+                <!-- Combo filtrado + boton -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ComboBox Grid.Column="0"
+                              x:Name="CmbPaciente"
+                              Height="35"
+                              DisplayMemberPath="NombreCompleto"
+                              SelectedValuePath="IdPaciente"
+                              Margin="0,0,8,0"/>
+                    <Button Grid.Column="1"
+                            Content="Buscar Cita"
+                            Width="100" Height="35"
+                            Background="#2980B9" Foreground="White"
+                            FontWeight="SemiBold" BorderThickness="0"
+                            Cursor="Hand" Click="BtnBuscarCita_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Pasos -->
+        <StackPanel Grid.Row="2">
+
+            <!-- PASO 1 — Verificar cita -->
+            <Border x:Name="PanelPaso1"
+                    BorderBrush="#BDC3C7" BorderThickness="1"
+                    CornerRadius="6" Padding="15"
+                    Margin="0,0,0,12" Opacity="0.4">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Width="36" Height="36"
+                            Background="#2980B9" CornerRadius="18"
+                            Margin="0,0,12,0">
+                        <TextBlock Text="1" Foreground="White"
+                                   FontWeight="Bold" FontSize="16"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="Verificar Cita del Paciente"
+                                   FontWeight="Bold" FontSize="13"/>
+                        <TextBlock x:Name="TxtInfoCita"
+                                   Text="Busque el paciente para ver su cita activa"
+                                   FontSize="11" Foreground="#7F8C8D"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="2"
+                               x:Name="IconPaso1"
+                               Text="⏳" FontSize="22"
+                               VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- PASO 2 — Facturar -->
+            <Border x:Name="PanelPaso2"
+                    BorderBrush="#BDC3C7" BorderThickness="1"
+                    CornerRadius="6" Padding="15"
+                    Margin="0,0,0,12" Opacity="0.4">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Width="36" Height="36"
+                            Background="#F39C12" CornerRadius="18"
+                            Margin="0,0,12,0">
+                        <TextBlock Text="2" Foreground="White"
+                                   FontWeight="Bold" FontSize="16"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="Facturar Consulta"
+                                   FontWeight="Bold" FontSize="13"/>
+                        <TextBlock x:Name="TxtInfoFactura"
+                                   Text="Listo para facturar cuando corresponda"
+                                   FontSize="11" Foreground="#7F8C8D"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="2"
+                            x:Name="BtnIrFacturacion"
+                            Content="Ir →"
+                            Width="65" Height="32"
+                            Background="#F39C12" Foreground="White"
+                            FontWeight="SemiBold" BorderThickness="0"
+                            Cursor="Hand" IsEnabled="False"
+                            Click="BtnIrFacturacion_Click"/>
+                </Grid>
+            </Border>
+
+        </StackPanel>
+
+        <!-- Cerrar -->
+        <Button Grid.Row="3"
+                Content="Cerrar"
+                Width="120" Height="35"
+                HorizontalAlignment="Right"
+                Background="#95A5A6" Foreground="White"
+                FontWeight="SemiBold" BorderThickness="0"
+                Cursor="Hand" Click="BtnCerrar_Click"/>
+    </Grid>
+</Window>

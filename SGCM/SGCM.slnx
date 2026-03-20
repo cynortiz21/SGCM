@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../SGCM.Datos/SGCM.Datos.csproj" Id="2dc5385c-60e7-4e17-ac8f-1c167bdd9bf4" />
+  <Project Path="../SGCM.Negocio/SGCM.Negocio.csproj" Id="945a5079-856a-4c2f-b5be-b064296e038d" />
+  <Project Path="SGCM.Presentacion.csproj" />
+</Solution>

@@ -1,0 +1,78 @@
+﻿<Window x:Class="SGCM.Presentacion.Vistas.Citas.CitaFormVista"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nueva Cita"
+        Height="500" Width="350"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Nueva Cita"
+                   FontSize="16" FontWeight="Bold"
+                   Foreground="#2C3E50" Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1">
+
+            <!-- Buscador paciente -->
+            <TextBlock Text="Paciente *" FontWeight="SemiBold" Margin="0,0,0,3"/>
+            <Grid Margin="0,0,0,4">
+                <TextBox x:Name="TxtBuscarPaciente"
+                         Height="32" Padding="6,4"
+                         FontSize="12"
+                         VerticalContentAlignment="Center"
+                         TextChanged="TxtBuscarPaciente_TextChanged"/>
+                <TextBlock Text="Buscar por apellido o DNI..."
+                           IsHitTestVisible="False"
+                           Foreground="#AAAAAA"
+                           FontSize="12"
+                           Margin="8,0,0,0"
+                           VerticalAlignment="Center">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Text, ElementName=TxtBuscarPaciente}" Value="">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+            <ComboBox x:Name="CmbPaciente" Height="32" Margin="0,0,0,12"
+                      DisplayMemberPath="NombreCompleto"
+                      SelectedValuePath="IdPaciente"/>
+
+            <TextBlock Text="Medico *" FontWeight="SemiBold" Margin="0,0,0,3"/>
+            <ComboBox x:Name="CmbMedico" Height="32" Margin="0,0,0,12"
+                      DisplayMemberPath="NombreConEspecialidad"
+                      SelectedValuePath="IdMedico"/>
+
+            <TextBlock Text="Fecha *" FontWeight="SemiBold" Margin="0,0,0,3"/>
+            <DatePicker x:Name="DtpFecha" Height="32" Margin="0,0,0,12"/>
+
+            <TextBlock Text="Turno *" FontWeight="SemiBold" Margin="0,0,0,3"/>
+            <ComboBox x:Name="CmbHorario" Height="32" Margin="0,0,0,12"/>
+
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Cancelar"
+                    Width="90" Height="35" Margin="0,0,10,0"
+                    Background="#95A5A6" Foreground="White"
+                    FontWeight="SemiBold" BorderThickness="0"
+                    Cursor="Hand" Click="BtnCancelar_Click"/>
+            <Button Content="Guardar"
+                    Width="90" Height="35"
+                    Background="#2980B9" Foreground="White"
+                    FontWeight="SemiBold" BorderThickness="0"
+                    Cursor="Hand" Click="BtnGuardar_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

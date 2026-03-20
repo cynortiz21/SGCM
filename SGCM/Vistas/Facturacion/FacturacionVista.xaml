@@ -1,0 +1,155 @@
+﻿<Window x:Class="SGCM.Presentacion.Vistas.Facturacion.FacturacionVista"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Facturacion"
+        Height="600" Width="860"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Titulo -->
+        <TextBlock Grid.Row="0"
+                   Text="Facturacion de Consultas"
+                   FontSize="18" FontWeight="Bold"
+                   Foreground="#2C3E50" Margin="0,0,0,15"/>
+
+        <!-- Panel de busqueda -->
+        <Border Grid.Row="1"
+                Background="#EBF5FB"
+                CornerRadius="6" Padding="12"
+                Margin="0,0,0,12">
+            <StackPanel>
+
+                <!-- Tabs de busqueda -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <RadioButton x:Name="RbBuscarPaciente"
+                                 Content="Buscar por Paciente"
+                                 IsChecked="True"
+                                 FontWeight="SemiBold"
+                                 Margin="0,0,20,0"
+                                 Checked="RbBuscar_Changed"/>
+                    <RadioButton x:Name="RbBuscarFecha"
+                                 Content="Buscar por Fecha"
+                                 FontWeight="SemiBold"
+                                 Checked="RbBuscar_Changed"/>
+                </StackPanel>
+
+                <!-- Panel busqueda por PACIENTE -->
+                <Grid x:Name="PanelBuscarPaciente">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="300"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Paciente:"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0"/>
+                    <ComboBox Grid.Column="1"
+                              x:Name="CmbPaciente"
+                              Height="33"
+                              DisplayMemberPath="NombreCompleto"
+                              SelectedValuePath="IdPaciente"
+                              Margin="0,0,10,0"/>
+                    <Button Grid.Column="2"
+                            Content="Buscar"
+                            Width="90" Height="33"
+                            Background="#2980B9" Foreground="White"
+                            FontWeight="SemiBold" BorderThickness="0"
+                            Cursor="Hand" Click="BtnBuscar_Click"/>
+                </Grid>
+
+                <!-- Panel busqueda por FECHA -->
+                <Grid x:Name="PanelBuscarFecha" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="Desde:"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"
+                               Margin="0,0,8,0"/>
+                    <DatePicker Grid.Column="1"
+                                x:Name="DtpDesde"
+                                Height="33"
+                                Margin="0,0,12,0"/>
+                    <TextBlock Grid.Column="2"
+                               Text="Hasta:"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center"
+                               Margin="0,0,8,0"/>
+                    <DatePicker Grid.Column="3"
+                                x:Name="DtpHasta"
+                                Height="33"
+                                Margin="0,0,12,0"/>
+                    <Button Grid.Column="4"
+                            Content="Buscar"
+                            Width="90" Height="33"
+                            Background="#2980B9" Foreground="White"
+                            FontWeight="SemiBold" BorderThickness="0"
+                            Cursor="Hand" Click="BtnBuscar_Click"/>
+                </Grid>
+
+            </StackPanel>
+        </Border>
+
+        <!-- Grilla de citas -->
+        <DataGrid Grid.Row="2"
+                  x:Name="GridCitas"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  GridLinesVisibility="Horizontal"
+                  RowBackground="White"
+                  AlternatingRowBackground="#F8F9FA"
+                  Margin="0,0,0,12">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Fecha"
+                    Binding="{Binding FechaHora, StringFormat=dd/MM/yyyy}"
+                    Width="90"/>
+                <DataGridTextColumn Header="Hora"
+                    Binding="{Binding FechaHora, StringFormat=HH:mm}"
+                    Width="60"/>
+                <DataGridTextColumn Header="Paciente"
+                    Binding="{Binding Paciente.NombreCompleto}"
+                    Width="180"/>
+                <DataGridTextColumn Header="Medico"
+                    Binding="{Binding Medico.NombreCompleto}"
+                    Width="160"/>
+                <DataGridTextColumn Header="Especialidad"
+                    Binding="{Binding Medico.Especialidad.Nombre}"
+                    Width="130"/>
+                <DataGridTextColumn Header="Cobertura"
+                    Binding="{Binding Paciente.ObraSocial.Nombre}"
+                    Width="120"/>
+                <DataGridTextColumn Header="Estado"
+                    Binding="{Binding Estado}"
+                    Width="90"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Botones + contador -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal">
+            <Button Content="💰 Generar Factura"
+                    Width="160" Height="38" Margin="0,0,10,0"
+                    Background="#27AE60" Foreground="White"
+                    FontWeight="SemiBold" BorderThickness="0"
+                    Cursor="Hand" Click="BtnGenerarFactura_Click"/>
+            <TextBlock x:Name="TxtContador"
+                       VerticalAlignment="Center"
+                       FontSize="12" Foreground="#7F8C8D"
+                       Margin="10,0,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>
